@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="fr">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Test Shopping Cart OOP</title>
+    <style>
+      body {
+        font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+        margin: 0;
+        padding: 24px;
+        background: #eef2ff;
+        color: #1f2937;
+      }
+
+      h1 {
+        margin: 0 0 8px;
+      }
+
+      p {
+        margin: 0 0 16px;
+        color: #4b5563;
+      }
+
+      .actions {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 10px;
+        margin: 16px 0;
+      }
+
+      button {
+        border: none;
+        border-radius: 8px;
+        padding: 10px 14px;
+        cursor: pointer;
+        background: #2563eb;
+        color: #fff;
+        font-weight: 600;
+      }
+
+      button:hover {
+        background: #1d4ed8;
+      }
+
+      .layout {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 16px;
+      }
+
+      .panel {
+        border-radius: 10px;
+        padding: 14px;
+        box-shadow: 0 10px 25px rgba(17, 24, 39, 0.08);
+      }
+
+      #cartPanel {
+        background: #ffffff;
+      }
+
+      #logPanel {
+        background: #111827;
+        color: #d1fae5;
+      }
+
+      .panel h2 {
+        margin: 0 0 10px;
+        font-size: 18px;
+      }
+
+      #cartContent {
+        min-height: 230px;
+      }
+
+      #logOutput {
+        border-radius: 8px;
+        height: 230px;
+        white-space: pre-wrap;
+        overflow-y: scroll;
+      }
+
+      .row {
+        display: grid;
+        grid-template-columns: 2fr 1fr 1fr 1fr;
+        gap: 8px;
+        padding: 8px 0;
+        border-bottom: 1px solid #e5e7eb;
+      }
+
+      .row.header {
+        font-weight: 700;
+      }
+
+      .totals {
+        margin-top: 12px;
+        font-weight: 700;
+      }
+
+      .empty {
+        color: #6b7280;
+      }
+
+      @media (max-width: 820px) {
+        .layout {
+          grid-template-columns: 1fr;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <h1>Panier OOP - Test rapide</h1>
+    <p>Deux zones: gauche pour le contenu du panier (mise a jour auto), droite pour le journal des operations.</p>
+
+    <div class="actions">
+      <button id="btnCreate">1. Creer produits + panier</button>
+      <button id="btnAdd">2. Ajouter articles</button>
+      <button id="btnRemove">3. Supprimer un article random</button>
+      <button id="btnClearLogs">4. Vider operations</button>
+    </div>
+
+    <section class="layout">
+      <article class="panel" id="cartPanel">
+        <h2>Contenu du panier</h2>
+        <div id="cartContent"></div>
+      </article>
+
+      <article class="panel" id="logPanel">
+        <h2>Operations</h2>
+        <div id="logOutput"></div>
+      </article>
+    </section>
+
+    <script src="./shopping-cart.js"></script>
+    <script src="./articles.js"></script>
+    <script src="./script.js"></script>
+  </body>
+</html>
